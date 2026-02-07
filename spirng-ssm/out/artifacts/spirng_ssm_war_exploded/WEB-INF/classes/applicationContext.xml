@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+<!--    组件扫描service和mapper-->
+    <context:component-scan base-package="cn.edu.gdut.spirngssm">
+<!--        但我们不扫描controller，所以把controller包排除-->
+        <context:exclude-filter type="annotation" expression="org.springframework.stereotype.Controller"/>
+    </context:component-scan>
+
+<!--    加载jdbc.properties文件-->
+    <context:property-placeholder location="classpath:jdbc.properties"/>
+
+<!--    配置数据源-->
+    <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource">
+        <property name="driverClass" value="${jdbc.driver}"/>
+        <property name="jdbcUrl" value="${jdbc.url}"/>
+        <property name="user" value="${jdbc.username}"/>
+        <property name="password" value="${jdbc.password}"/>
+    </bean>
+
+<!--    创建sqlSession的过程也交给Spring，注册sqlSessionFactory-->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <property name="dataSource" ref="dataSource"/>
+<!--        加载mybatis的核心文件-->
+        <property name="configLocation" value="classpath:sqlMapConfig-spring.xml"/>
+
+        <property name="mapperLocations" value="cn/edu/gdut/springssm/mapper/AccountMapper.xml"/>
+    </bean>
+
+<!--    加载mapper配置文件，实质是为mapper创建实现类-->
+    <bean id="mapperScanner" class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <property name="basePackage" value="cn.edu.gdut.spirngssm.mapper"/>
+    </bean>
+
+<!--&lt;!&ndash;    声明式事务控制&ndash;&gt;-->
+<!--&lt;!&ndash;    平台事务管理器&ndash;&gt;-->
+<!--    <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">-->
+<!--        <property name="dataSource" ref="dataSource"/>-->
+<!--    </bean>-->
+
+<!--&lt;!&ndash;    事务增强&ndash;&gt;-->
+<!--    <tx:advice id="txAdice">-->
+<!--        <tx:attributes>-->
+<!--            <tx:method name="*"/>-->
+<!--        </tx:attributes>-->
+<!--    </tx:advice>-->
+
+<!--&lt;!&ndash;    事务weaving&ndash;&gt;-->
+<!--    <aop:config>-->
+<!--        <aop:advisor advice-ref="txAdice" pointcut="execution(* cn.edu.gdut.spirngssm.service. *.*(..))"/>-->
+<!--    </aop:config>-->
+
+</beans>

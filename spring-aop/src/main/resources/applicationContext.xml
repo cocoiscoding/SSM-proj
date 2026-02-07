@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd">
+
+<!--    target-->
+    <bean id="target" class="cn.edu.gdut.springaop.aop.Target"/>
+<!--    aspect-->
+    <bean id="myAspect" class="cn.edu.gdut.springaop.aop.MyAspect"/>
+
+<!--    weaving：哪些方法要被增强-->
+    <aop:config>
+        <aop:aspect ref="myAspect">
+<!--            <aop:before method="before" pointcut="execution(public void cn.edu.gdut.springaop.aop.Target.save())"/>-->
+<!--            <aop:after method="after" pointcut="execution(public void cn.edu.gdut.springaop.aop.Target.save())"/>-->
+
+            <aop:pointcut id="myPointcut" expression="execution(public void cn.edu.gdut.springaop.aop.Target.save())"/>
+            <aop:before method="before" pointcut-ref="myPointcut"/>
+            <aop:after-returning method="after" pointcut-ref="myPointcut"/>
+
+        </aop:aspect>
+    </aop:config>
+
+</beans>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+    
+<!--    定义别名-->
+    <typeAliases>
+<!--        <typeAlias type="cn.edu.gdut.spirngssm.entity.Account" alias="account"/>-->
+        <package name="cn.edu.gdut.spirngssm.entity"/>
+    </typeAliases>
+
+<!--    其他的配置都可以在applicationContext.xml中实现-->
+
+</configuration>

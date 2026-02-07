@@ -1,0 +1,12 @@
+#xiaoGuo:
+#  user:
+#    username: root
+#    password: 111
+#    roles:
+#      - heihei
+#      - haha
+#      - hehe
+
+spring:
+  profiles:
+    active: test

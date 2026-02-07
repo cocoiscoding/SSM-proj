@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    <bean id="userDao" class="cn.gdut.springquickstart.dao.UserDaoImpl"/>-->
+
+<!--    <bean id="userDao" class="cn.gdut.springquickstart.factory.StaticFactory" factory-method="getUserDao"></bean>-->
+
+<!--    <bean id="factory" class="cn.gdut.springquickstart.factory.DynamicFactory"></bean>-->
+<!--    <bean id="userDao" factory-bean="factory" factory-method="getUserDao"></bean>-->
+
+<!--    <bean id="userService" class="cn.gdut.springquickstart.service.UserServiceImpl">-->
+<!--        <property name="dao" ref="userDao"/>-->
+<!--    </bean>-->
+
+<!--    <bean id="userDao" class="cn.gdut.springquickstart.dao.UserDaoImpl">-->
+<!--        <property name="username" value="小郭"/>-->
+<!--        <property name="age" value="18"/>-->
+<!--    </bean>-->
+
+    <bean id="xiaoGuo" class="cn.gdut.springquickstart.entity.User">
+        <property name="name" value="小郭"/>
+        <property name="address" value="广州"/>
+    </bean>
+
+    <bean id="xiaoJia" class="cn.gdut.springquickstart.entity.User">
+        <property name="name" value="小珈"/>
+        <property name="address" value="番禺"/>
+    </bean>
+
+    <bean id="userDao" class="cn.gdut.springquickstart.dao.UserDaoImpl">
+        <property name="strList">
+            <list>
+                <value>aaa</value>
+                <value>bbb</value>
+                <value>ccc</value>
+            </list>
+        </property>
+        <property name="userMap">
+            <map>
+                <entry key="user1" value-ref="xiaoGuo"/>
+                <entry key="user2" value-ref="xiaoJia"/>
+            </map>
+        </property>
+        <property name="prop">
+            <props>
+                <prop key="p1">property 1</prop>
+                <prop key="p2">property 2</prop>
+                <prop key="p3">property 3</prop>
+            </props>
+        </property>
+    </bean>
+
+<!--    <bean id="userService" class="cn.gdut.springquickstart.service.UserServiceImpl" p:dao-ref="userDao"/>-->
+
+    <bean id="userService" class="cn.gdut.springquickstart.service.UserServiceImpl">
+        <constructor-arg name="dao" ref="userDao"/>
+    </bean>
+
+</beans>

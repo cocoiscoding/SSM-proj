@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.edu.gdut.mybatismulti.mapper.FlowerInfoMapper">
+
+    <resultMap id="flowerInfoMap" type="cn.edu.gdut.mybatismulti.entity.FlowerInfo">
+<!--        FlowerInfo对象的属性-->
+
+<!--        手动指定字段与实体属性的映射关系-->
+<!--        column：数据表字段-->
+<!--        property：属性名-->
+        <id column="fiid" property="id"/>
+        <result column="scientific_name" property="scientific_name"/>
+        <result column="family" property="family"/>
+        <result column="genus" property="genus"/>
+        <result column="native_region" property="native_region"/>
+        <result column="conservation_status" property="conservation_status"/>
+        <result column="height_cm" property="height_cm"/>
+
+<!--        外键-->
+<!--        <result column="flower_id" property="flower.id"/>-->
+<!--        <result column="flower_name" property="flower.flower_name"/>-->
+<!--        <result column="color" property="flower.color"/>-->
+<!--        <result column="bloom_season" property="flower.bloom_season"/>-->
+<!--        <result column="meaning" property="flower.meaning"/>-->
+<!--        <result column="environment" property="flower.environment"/>-->
+<!--        <result column="main_use" property="flower.main_use"/>-->
+
+<!--        property：当前实体的属性名称-->
+<!--        javaType：当前实体的属性类型（外键连到Flower类）-->
+        <association property="flower" javaType="cn.edu.gdut.mybatismulti.entity.Flower">
+<!--            Flower对象的属性-->
+            <id column="flower_id" property="id"/>
+            <result column="flower_name" property="flower_name"/>
+            <result column="color" property="color"/>
+            <result column="bloom_season" property="bloom_season"/>
+            <result column="meaning" property="meaning"/>
+            <result column="environment" property="environment"/>
+            <result column="main_use" property="main_use"/>
+        </association>
+
+    </resultMap>
+
+    <select id="findAll" resultMap="flowerInfoMap">
+        select *, fi.id fiid from flowers f, flower_info fi where f.id = fi.flower_id
+    </select>
+
+</mapper>

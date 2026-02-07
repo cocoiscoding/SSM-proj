@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.edu.gdut.mybatismapper.mapper.FlowerMapper">
+<!--    普通条件查询-->
+<!--    <select id="findByCondition"-->
+<!--            parameterType="cn.edu.gdut.mybatismapper.entity.Flower"-->
+<!--            resultType="cn.edu.gdut.mybatismapper.entity.Flower">-->
+<!--        select * from db4j.flowers where id=#{id} and flower_name=#{flower_name} and color=#{color}-->
+<!--    </select>-->
+
+<!--    重复的sql抽取-->
+    <sql id="selectFlower">
+        select * from db4j.flowers
+    </sql>
+
+<!--    动态sql-->
+    <select id="findByCondition"
+            parameterType="cn.edu.gdut.mybatismapper.entity.Flower"
+            resultType="cn.edu.gdut.mybatismapper.entity.Flower">
+            <include refid="selectFlower"></include>
+            <where>
+                <if test="id!=0">
+                    and id=#{id}
+                </if>
+                <if test="flower_name!=null">
+                    and flower_name=#{flower_name}
+                </if>
+                <if test="color!=null">
+                    and color=#{color}
+                </if>
+            </where>
+    </select>
+
+    <select id="findByIds"
+            parameterType="list"
+            resultType="cn.edu.gdut.mybatismapper.entity.Flower">
+        <include refid="selectFlower"></include>
+        <where>
+            <foreach collection="list" open="id in(" close=")" item="id" separator=",">
+                #{id}
+            </foreach>
+        </where>
+    </select>
+
+<!--    查询全部-->
+    <select id="findAll"
+            resultType="cn.edu.gdut.mybatismapper.entity.Flower">
+        select * from db4j.flowers
+    </select>
+
+</mapper>

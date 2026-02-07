@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--    配置dao和service-->
+    <bean id="userDao" class="cn.edu.gdut.springweb.dao.UserDaoImpl"/>
+    <bean id="userService" class="cn.edu.gdut.springweb.service.UserServiceImpl">
+        <property name="userDao" ref="userDao"/>
+    </bean>
+<!--    <bean id="userController" class="cn.edu.gdut.springweb.controller.UserController"/>-->
+
+</beans>

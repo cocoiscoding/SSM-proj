@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.edu.gdut.mybatismulti.mapper.FlowerMapper">
+
+    <resultMap id="flowerMap" type="cn.edu.gdut.mybatismulti.entity.Flower">
+<!--        Flower对象的属性-->
+        <id column="id" property="id"/>
+        <result column="flower_name" property="flower_name"/>
+        <result column="color" property="color"/>
+        <result column="bloom_season" property="bloom_season"/>
+        <result column="meaning" property="environment"/>
+        <result column="main_use" property="main_use"/>
+
+<!--        外键集合-->
+<!--        property：集合名称（属性名）-->
+<!--        ofType：集合中的元素的数据类型-->
+        <collection property="flowerVarietyList" ofType="cn.edu.gdut.mybatismulti.entity.FlowerVariety">
+<!--            封装FlowerVariety对象-->
+            <id column="variety_id" property="variety_id"/>
+            <result column="variety_name" property="variety_name"/>
+            <result column="specific_color" property="specific_color"/>
+            <result column="bloom_time" property="bloom_time"/>
+            <result column="special_features" property="special_features"/>
+            <result column="price_range" property="price_range"/>
+            <result column="popularity_rating" property="popularity_rating"/>
+            <result column="flower_id" property="flower_id"/>
+        </collection>
+    </resultMap>
+
+    <select id="findAll" resultMap="flowerMap">
+        select * from flowers f, flower_varieties fv where f.id = fv.flower_id
+    </select>
+
+</mapper>

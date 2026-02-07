@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.edu.gdut.mybatisanno.mapper.FlowerMapper">
+
+<!--    增-->
+    <insert id="save" parameterType="cn.edu.gdut.mybatisanno.entity.Flower">
+        insert into flowers values (
+                                         (select max(id)+1 from flowers f),
+                                         #{flower_name},
+                                         #{color},
+                                         #{bloom_season},
+                                         #{meaning},
+                                         #{environment},
+                                         #{main_use}
+                                        )
+    </insert>
+
+<!--    删-->
+    <delete id="delete" parameterType="int">
+        delete from flowers where id=#{id}
+    </delete>
+
+<!--    改-->
+    <update id="update" parameterType="cn.edu.gdut.mybatisanno.entity.Flower">
+        update flowers set color = #{color},
+                                bloom_season = #{bloom_season},
+                                meaning = #{meaning},
+                                environment = #{environment},
+                                main_use = #{main_use}
+        WHERE flower_name = #{flower_name}
+    </update>
+
+<!--    查-->
+    <select id="findAll" resultType="cn.edu.gdut.mybatisanno.entity.Flower">
+        select * from flowers
+    </select>
+
+    <select id="findOne" parameterType="int" resultType="cn.edu.gdut.mybatisanno.entity.Flower">
+        select * from flowers where id=#{id}
+    </select>
+
+</mapper>

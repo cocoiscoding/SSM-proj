@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--文件名要和mapper层里的mapper一致！这样才能映射到-->
+
+<mapper namespace="cn.edu.gdut.mapper.EmployeeMapper">
+
+    <select id="queryList" resultType="cn.edu.gdut.entity.Employee">
+        select * from t_emp;
+    </select>
+
+</mapper>

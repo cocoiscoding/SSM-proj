@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+
+<!--    加载其他properties文件-->
+    <properties resource="jdbc.properties"/>
+
+<!--    给实体类定义别名-->
+    <typeAliases>
+        <typeAlias type="cn.edu.gdut.mybatisdao.entity.Flower" alias="flower"/>
+    </typeAliases>
+
+<!--    配置数据源环境-->
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${jdbc.driver}"/>
+                <property name="url" value="${jdbc.url}"/>
+                <property name="username" value="root"/>
+                <property name="password" value="GkJ_6889"/>
+            </dataSource>
+        </environment>
+    </environments>
+
+<!--    加载mapper文件-->
+    <mappers>
+        <mapper resource="FlowerMapper.xml"/>
+    </mappers>
+</configuration>

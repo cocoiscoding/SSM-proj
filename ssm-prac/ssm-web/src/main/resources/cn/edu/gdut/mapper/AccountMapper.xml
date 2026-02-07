@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.gdut.mapper.AccountMapper">
+
+    <select id="showAccountList" resultType="cn.edu.gdut.entity.Account">
+        select * from db4j.account
+    </select>
+
+    <insert id="addAccount" parameterType="cn.edu.gdut.entity.Account">
+        insert into db4j.account values (#{id}, #{name}, #{money})
+    </insert>
+
+</mapper>
